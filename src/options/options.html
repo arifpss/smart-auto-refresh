@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Auto Refresh — Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__title">
+        <div class="topbar__name">Smart Auto Refresh</div>
+        <div class="topbar__subtitle">Settings</div>
+      </div>
+      <div class="topbar__actions">
+        <button id="exportBtn" class="btn">Export</button>
+        <label class="btn btn--secondary" for="importFile">Import</label>
+        <input id="importFile" type="file" accept="application/json" class="hidden" />
+      </div>
+    </header>
+
+    <main class="container" aria-live="polite">
+      <section class="card">
+        <h2>General</h2>
+        <label class="toggle">
+          <input id="advancedMode" type="checkbox" />
+          <span>Advanced Mode</span>
+        </label>
+        <p class="muted">
+          Advanced Mode reveals powerful features in the popup and settings. When disabled, advanced
+          features are also disabled for safety and simplicity.
+        </p>
+
+        <div class="grid">
+          <label class="field">
+            <span class="field__label">Theme</span>
+            <select id="theme" class="field__input" aria-label="Theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Default profile</span>
+            <select id="defaultProfile" class="field__input" aria-label="Default profile"></select>
+            <span class="help">Profiles apply to new starts in the popup.</span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Default interval (seconds)</span>
+            <input id="defaultInterval" class="field__input" type="number" min="5" step="1" />
+            <span id="defaultIntervalError" class="help help--error"></span>
+          </label>
+
+          <label class="toggle">
+            <input id="badgeEnabled" type="checkbox" />
+            <span>Show badge countdown on icon</span>
+          </label>
+
+          <label class="toggle">
+            <input id="defaultPause" type="checkbox" />
+            <span>Pause on interaction (default)</span>
+          </label>
+
+          <label class="toggle">
+            <input id="defaultScroll" type="checkbox" />
+            <span>Restore scroll position (default)</span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Default scope</span>
+            <select id="defaultScope" class="field__input" aria-label="Default scope">
+              <option value="url">This URL</option>
+              <option value="domain">This domain</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section id="advancedDefaultsCard" class="card hidden">
+        <h2>Advanced</h2>
+        <p class="muted">These are global defaults. You can override them per-tab in the popup.</p>
+
+        <details class="accordion" open>
+          <summary>Timing</summary>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label">Idle resume delay (seconds)</span>
+              <input id="idleResumeDelay" class="field__input" type="number" min="0" step="1" />
+              <span class="help">How long to wait after interaction before resuming the countdown.</span>
+            </label>
+
+            <label class="toggle">
+              <input id="jitterEnabled" type="checkbox" />
+              <span>Randomize interval (jitter)</span>
+            </label>
+
+            <div class="row">
+              <label class="field field--inline">
+                <span class="field__label">Min (sec)</span>
+                <input id="jitterMin" class="field__input" type="number" min="5" step="1" />
+              </label>
+              <label class="field field--inline">
+                <span class="field__label">Max (sec)</span>
+                <input id="jitterMax" class="field__input" type="number" min="5" step="1" />
+              </label>
+            </div>
+
+            <label class="toggle">
+              <input id="hardReloadDefault" type="checkbox" />
+              <span>Hard refresh (bypass cache)</span>
+            </label>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Stop Conditions</summary>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label">Stop after N refreshes (leave blank to disable)</span>
+              <input id="stopAfterCount" class="field__input" type="number" min="1" step="1" />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Stop after duration (minutes, leave blank to disable)</span>
+              <input id="stopAfterMinutes" class="field__input" type="number" min="1" step="1" />
+            </label>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Visibility</summary>
+          <div class="grid">
+            <label class="toggle">
+              <input id="onlyIfActive" type="checkbox" />
+              <span>Refresh only when tab is active</span>
+            </label>
+            <label class="toggle">
+              <input id="refreshInBackground" type="checkbox" />
+              <span>Refresh even in background</span>
+            </label>
+            <div class="help">
+              Chrome may throttle timers in background tabs. Expect longer real-world intervals.
+            </div>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Keyword Detection</summary>
+          <div class="grid">
+            <label class="toggle">
+              <input id="detectEnabled" type="checkbox" />
+              <span>Enable keyword detection</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Keyword</span>
+              <input id="detectKeyword" class="field__input" type="text" placeholder="e.g. In stock" />
+            </label>
+
+            <div class="row">
+              <label class="field field--inline">
+                <span class="field__label">Mode</span>
+                <select id="detectMode" class="field__input">
+                  <option value="present">Keyword present</option>
+                  <option value="missing">Keyword missing</option>
+                </select>
+              </label>
+              <label class="field field--inline">
+                <span class="field__label">Scope</span>
+                <select id="detectSource" class="field__input">
+                  <option value="visibleText">Visible text</option>
+                  <option value="html">HTML source</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="toggle">
+              <input id="detectCase" type="checkbox" />
+              <span>Case sensitive</span>
+            </label>
+
+            <label class="toggle">
+              <input id="continueAfterDetection" type="checkbox" />
+              <span>Continue refreshing after detection</span>
+            </label>
+
+            <div class="help">Actions when the condition is met:</div>
+            <div class="grid grid--cols">
+              <label class="toggle"><input id="actionBanner" type="checkbox" /><span>Banner</span></label>
+              <label class="toggle"
+                ><input id="actionHighlight" type="checkbox" /><span>Highlight</span></label
+              >
+              <label class="toggle"
+                ><input id="actionNotify" type="checkbox" /><span>Notification</span></label
+              >
+              <label class="toggle"><input id="actionSound" type="checkbox" /><span>Sound</span></label>
+              <label class="toggle"><input id="actionStop" type="checkbox" /><span>Stop</span></label>
+              <label class="toggle"><input id="actionFocus" type="checkbox" /><span>Focus tab</span></label>
+              <label class="toggle"
+                ><input id="actionAutoClick" type="checkbox" /><span>Auto-click</span></label
+              >
+            </div>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Auto-Click (Safety Gated)</summary>
+          <div class="grid">
+            <p class="muted">
+              Auto-click can cause unintended actions. It always requires per-tab confirmation in the popup.
+            </p>
+            <label class="toggle">
+              <input id="autoClickEnabled" type="checkbox" />
+              <span>Enable auto-click (default)</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Method</span>
+              <select id="autoClickMethod" class="field__input">
+                <option value="cssSelector">Click CSS selector</option>
+                <option value="linkText">Click first link containing text</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field__label">CSS selector</span>
+              <input id="autoClickSelector" class="field__input" type="text" placeholder="e.g. button.buy" />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Link text</span>
+              <input id="autoClickLinkText" class="field__input" type="text" placeholder="e.g. Checkout" />
+            </label>
+
+            <label class="toggle">
+              <input id="autoClickNewTab" type="checkbox" />
+              <span>Open link in new tab</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Cooldown (seconds)</span>
+              <input id="autoClickCooldown" class="field__input" type="number" min="0" step="1" />
+            </label>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Scheduling</summary>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label">Mode</span>
+              <select id="scheduleMode" class="field__input">
+                <option value="none">None</option>
+                <option value="delay">Start after delay</option>
+                <option value="timeOfDay">Start at time of day</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Start after (minutes)</span>
+              <input id="scheduleDelay" class="field__input" type="number" min="1" step="1" />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Time of day</span>
+              <input id="scheduleTime" class="field__input" type="time" />
+            </label>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Persistence</summary>
+          <div class="grid">
+            <label class="toggle">
+              <input id="rememberForDomainDefault" type="checkbox" />
+              <span>Remember settings for this site (default)</span>
+            </label>
+            <label class="toggle">
+              <input id="autoResumeForDomainDefault" type="checkbox" />
+              <span>Auto-resume this site on startup (default; requires site access)</span>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section id="notificationsSection" class="card">
+        <h2>Notifications</h2>
+        <p class="muted">
+          Desktop notifications are optional and only used when you enable the “Notification”
+          action for keyword detection.
+        </p>
+        <button id="requestNotifications" class="btn btn--secondary">Enable notifications</button>
+        <div id="notificationsStatus" class="help"></div>
+      </section>
+
+      <section id="autoResumeCard" class="card hidden">
+        <h2>Saved Sites</h2>
+        <label class="toggle">
+          <input id="autoResumeEnabled" type="checkbox" />
+          <span>Auto-resume on browser startup</span>
+        </label>
+        <p class="muted">
+          Site defaults are stored locally when you enable “Remember settings for this site” in the popup.
+          Manage them here.
+        </p>
+        <p class="muted">
+          Auto-resume on startup requires optional site access permissions. This Chrome Web Store–ready build
+          does not request site access permissions, so auto-resume is disabled. You can still start manually
+          from the popup.
+        </p>
+        <div class="help" id="hostPermissionsStatus"></div>
+
+        <h3 class="subhead">Saved sites</h3>
+        <div id="domainsList" class="list"></div>
+      </section>
+
+      <section id="soundsCard" class="card hidden">
+        <h2>Sounds</h2>
+        <p class="muted">Optional sound for keyword detection. Stored locally.</p>
+        <div class="row">
+          <button id="playBuiltInSound" class="btn btn--secondary">Play built-in sound</button>
+          <button id="clearCustomSound" class="btn">Clear custom sound</button>
+        </div>
+        <label class="field">
+          <span class="field__label">Import custom sound (audio file, small)</span>
+          <input id="customSoundFile" class="field__input" type="file" accept="audio/*" />
+          <span id="customSoundStatus" class="help"></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Profiles</h2>
+        <div class="row">
+          <button id="addProfile" class="btn btn--secondary">New profile</button>
+        </div>
+        <div id="profilesList" class="list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Import/Export</h2>
+        <p class="muted">
+          Export a JSON backup of your settings, or import one to restore. Import validates and safely
+          migrates supported versions.
+        </p>
+        <div class="row">
+          <button id="exportBtn2" class="btn btn--secondary">Export</button>
+          <label class="btn" for="importFile">Import</label>
+        </div>
+      </section>
+
+      <section id="privacy" class="card">
+        <h2>Privacy</h2>
+        <p class="muted">
+          Smart Auto Refresh collects <strong>no personal data</strong> and performs <strong>no tracking</strong>.
+        </p>
+        <details class="accordion">
+          <summary>What is stored (locally)</summary>
+          <ul class="bullets">
+            <li>Global settings (UI, defaults)</li>
+            <li>Profiles (named configuration sets)</li>
+            <li>Optional per-site defaults (domain-level configuration)</li>
+            <li>Optional resume list (configuration only)</li>
+            <li>Optional custom sound (data URL), if you import one</li>
+          </ul>
+        </details>
+        <details class="accordion">
+          <summary>What is not stored</summary>
+          <ul class="bullets">
+            <li>No refresh history or per-refresh timestamps</li>
+            <li>No browsing history sent anywhere</li>
+            <li>No analytics events</li>
+          </ul>
+        </details>
+        <p class="muted">Network: the extension does not contact any remote servers.</p>
+      </section>
+
+      <section id="troubleshooting" class="card">
+        <h2>Troubleshooting</h2>
+        <h3 class="subhead">Quick start</h3>
+        <ul class="bullets">
+          <li>Open the page you want to refresh.</li>
+          <li>Click the Smart Auto Refresh icon.</li>
+          <li>Pick an interval (minimum 5 seconds) and click <strong>Start</strong>.</li>
+        </ul>
+
+        <h3 class="subhead">“Can’t run on this page”</h3>
+        <p class="muted">Smart Auto Refresh cannot run on:</p>
+        <ul class="bullets">
+          <li><code>chrome://</code> pages</li>
+          <li>Chrome Web Store pages</li>
+          <li><code>chrome-extension://</code> pages</li>
+        </ul>
+        <p class="muted">These restrictions are enforced by Chrome.</p>
+
+        <h3 class="subhead">Background tab throttling</h3>
+        <p class="muted">
+          Chrome may throttle timers in background tabs, especially with very low intervals. Expect
+          longer real-world intervals.
+        </p>
+        <ul class="bullets">
+          <li>Use a longer interval.</li>
+          <li>Keep the tab active if you need precise timing.</li>
+          <li>Try enabling “Refresh only when tab is active”.</li>
+        </ul>
+
+        <h3 class="subhead">SPAs and URL changes</h3>
+        <p class="muted">
+          Single-page apps can change the URL without a full reload. If scope is <strong>This URL</strong>,
+          Smart Auto Refresh stops when the URL changes. Use <strong>This domain</strong> to continue across
+          navigation within the same hostname.
+        </p>
+
+        <h3 class="subhead">Forms and typing</h3>
+        <p class="muted">
+          Pause-on-interaction prevents refresh while you’re typing or actively interacting with the page. If
+          you need uninterrupted refresh, toggle it off for that tab.
+        </p>
+
+        <h3 class="subhead">Sound doesn’t play</h3>
+        <p class="muted">
+          Some sites block autoplay audio. Try enabling notifications instead, or interact with the page once.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>About</h2>
+        <p class="muted">
+          Version <span id="version"></span>. MIT licensed. Icon based on Tabler Icons (MIT).
+        </p>
+        <p class="muted">
+          Open <a href="./home.html" target="_blank" rel="noreferrer">Home</a>.
+        </p>
+      </section>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </main>
+
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

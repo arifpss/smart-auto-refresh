@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Auto Refresh</title>
+    <link rel="stylesheet" href="./home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__title">
+        <img class="logo" src="./icons/icon128.png" alt="Smart Auto Refresh icon" />
+        <div>
+          <div class="topbar__name">Smart Auto Refresh</div>
+          <div class="topbar__subtitle">Home</div>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button id="openSettings" class="btn btn--secondary" type="button">Open Settings</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero card">
+        <h1 class="hero__title">Refresh pages automatically — safely.</h1>
+        <p class="muted">
+          Privacy-first. No tracking. No ads. Built for long-term reliability on Manifest V3.
+        </p>
+        <div class="hero__actions">
+          <button id="openPopupTab" class="btn" type="button">Open Popup as a Tab</button>
+          <a class="btn btn--secondary" href="#quickstart">Quick start</a>
+          <a class="btn btn--secondary" href="#features">Features</a>
+          <a class="btn btn--secondary" href="#troubleshooting">Troubleshooting</a>
+        </div>
+        <div class="help">Version <span id="version"></span></div>
+      </section>
+
+      <section id="quickstart" class="card">
+        <h2>Quick start</h2>
+        <ol class="steps">
+          <li>Open the page you want to refresh.</li>
+          <li>Click the Smart Auto Refresh icon.</li>
+          <li>Pick an interval (minimum 5 seconds) and click <strong>Start</strong>.</li>
+          <li>When running, the icon badge shows the seconds remaining to the next refresh.</li>
+        </ol>
+        <p class="muted">
+          Tip: Pin the extension to the toolbar to see the badge countdown.
+        </p>
+      </section>
+
+      <section id="features" class="card">
+        <h2>Features</h2>
+        <div class="cols">
+          <div class="col">
+            <h3 class="subhead">Basic (Popup)</h3>
+            <ul class="bullets">
+              <li>Start/Stop for the current tab</li>
+              <li>Presets + custom interval with validation</li>
+              <li>Countdown + optional badge countdown</li>
+              <li>Pause-on-interaction (typing/clicking/scrolling) with idle resume</li>
+              <li>Restore scroll position after reload</li>
+              <li>Scope: This URL vs This domain</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 class="subhead">Advanced (Enable in Settings)</h3>
+            <ul class="bullets">
+              <li>Jitter (randomized interval)</li>
+              <li>Hard refresh (bypass cache)</li>
+              <li>Stop after N refreshes or after duration</li>
+              <li>Keyword detection + actions (banner, highlight, sound, notification, focus, stop)</li>
+              <li>Auto-click (safety gated; requires per-tab confirmation)</li>
+              <li>Scheduling (start after delay / at time of day)</li>
+              <li>Profiles + import/export (JSON)</li>
+              <li>Optional persistence + auto-resume (optional site permissions)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="card">
+        <h2>Privacy</h2>
+        <p class="muted">
+          Smart Auto Refresh collects <strong>no personal data</strong> and performs <strong>no tracking</strong>.
+        </p>
+        <details class="accordion">
+          <summary>What is stored (locally)</summary>
+          <ul class="bullets">
+            <li>Global settings (UI, defaults)</li>
+            <li>Profiles (named configuration sets)</li>
+            <li>Optional per-site defaults (domain-level configuration)</li>
+            <li>Optional auto-resume list (configuration only)</li>
+            <li>Optional custom sound (data URL), if you import one</li>
+          </ul>
+        </details>
+        <details class="accordion">
+          <summary>What is not stored</summary>
+          <ul class="bullets">
+            <li>No refresh history or per-refresh timestamps</li>
+            <li>No analytics events</li>
+            <li>No data sent to any server</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="troubleshooting" class="card">
+        <h2>Troubleshooting</h2>
+
+        <h3 class="subhead">“Can’t run on this page”</h3>
+        <p class="muted">Smart Auto Refresh cannot run on:</p>
+        <ul class="bullets">
+          <li><code>chrome://</code> pages</li>
+          <li>Chrome Web Store pages</li>
+          <li><code>chrome-extension://</code> pages</li>
+        </ul>
+        <p class="muted">These restrictions are enforced by Chrome.</p>
+
+        <h3 class="subhead">Background tab throttling</h3>
+        <p class="muted">
+          Chrome may throttle timers in background tabs. Expect longer real-world intervals, especially at very low
+          refresh rates.
+        </p>
+        <ul class="bullets">
+          <li>Use a longer interval.</li>
+          <li>Keep the tab active if you need precise timing.</li>
+          <li>Enable “Refresh only when tab is active” (Advanced).</li>
+        </ul>
+
+        <h3 class="subhead">File URLs</h3>
+        <p class="muted">
+          To run on <code>file://</code> pages, enable “Allow access to file URLs” in Chrome → Extensions → Smart Auto
+          Refresh → Details.
+        </p>
+      </section>
+
+      <section id="docs" class="card">
+        <h2>Docs & Screenshots (for this repo)</h2>
+        <p class="muted">
+          The full project docs live in the repository under <code>docs/</code> (User guide, troubleshooting,
+          architecture, development notes).
+        </p>
+        <ul class="bullets">
+          <li><code>docs/USER_GUIDE.md</code></li>
+          <li><code>docs/TROUBLESHOOTING.md</code></li>
+          <li><code>docs/ARCHITECTURE.md</code></li>
+          <li><code>docs/DEVELOPMENT.md</code></li>
+          <li><code>docs/SCREENSHOTS.md</code></li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <button id="openSettings2" class="link" type="button">Settings</button>
+        <button id="openPopupTab2" class="link" type="button">Open Popup</button>
+        <a class="link" href="#quickstart">Back to top</a>
+      </footer>
+    </main>
+
+    <script type="module" src="./home.ts"></script>
+  </body>
+</html>
+

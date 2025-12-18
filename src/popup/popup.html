@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Auto Refresh</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div id="app" class="app" aria-live="polite">
+      <header class="header">
+        <div class="title">
+          <div class="name">Smart Auto Refresh</div>
+          <div class="subtitle" id="subtitle">Current tab</div>
+        </div>
+        <div id="statusPill" class="pill pill--stopped" role="status" aria-label="Status">
+          Stopped
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="card">
+          <div class="row row--wrap">
+            <div class="label">Interval</div>
+            <div class="presets" role="group" aria-label="Interval presets">
+              <button type="button" class="chip" data-preset="5">5s</button>
+              <button type="button" class="chip" data-preset="10">10s</button>
+              <button type="button" class="chip" data-preset="30">30s</button>
+              <button type="button" class="chip" data-preset="60">1m</button>
+              <button type="button" class="chip" data-preset="120">2m</button>
+              <button type="button" class="chip" data-preset="300">5m</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span class="field__label">Custom (seconds)</span>
+              <input
+                id="customSeconds"
+                class="field__input"
+                type="number"
+                inputmode="numeric"
+                min="5"
+                step="1"
+                placeholder="e.g. 45"
+                aria-describedby="intervalHelp intervalError"
+              />
+            </label>
+          </div>
+          <div id="intervalError" class="help help--error" role="alert" aria-live="assertive"></div>
+          <div id="intervalHelp" class="help">
+            Minimum 5 seconds. Very low intervals may be throttled in background tabs.
+          </div>
+
+          <div class="row row--cta">
+            <button type="button" id="toggleButton" class="btn btn--primary">Start</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="toggles">
+            <label class="toggle">
+              <input id="pauseOnInteraction" type="checkbox" />
+              <span>Pause on interaction</span>
+            </label>
+            <label class="toggle">
+              <input id="scrollRestore" type="checkbox" />
+              <span>Restore scroll position</span>
+            </label>
+          </div>
+
+          <div class="row row--wrap">
+            <div class="label">Scope</div>
+            <div class="segmented" role="group" aria-label="Scope">
+              <button type="button" id="scopeUrl" class="segmented__btn" data-scope="url">
+                This URL
+              </button>
+              <button type="button" id="scopeDomain" class="segmented__btn" data-scope="domain">
+                This domain
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="status">
+            <div class="status__row">
+              <div class="status__label">Next refresh</div>
+              <div id="countdown" class="status__value">—</div>
+            </div>
+            <div class="status__row">
+              <div class="status__label">Interval</div>
+              <div id="currentInterval" class="status__value">—</div>
+            </div>
+            <div id="notice" class="notice" role="status"></div>
+          </div>
+        </section>
+
+        <section id="advancedSection" class="card hidden" aria-label="Advanced settings">
+          <details class="accordion">
+            <summary>Advanced</summary>
+            <div class="accordion__body" id="advancedBody"></div>
+          </details>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <button type="button" id="openSettings" class="link">Settings</button>
+        <button type="button" id="openHelp" class="link">Help</button>
+        <button type="button" id="resumeAll" class="link hidden">Resume All</button>
+      </footer>
+    </div>
+
+    <div id="restricted" class="restricted hidden" role="status" aria-live="polite">
+      <div class="restricted__title">Can’t run on this page</div>
+      <div id="restrictedReason" class="restricted__text"></div>
+      <div class="restricted__actions">
+        <button type="button" id="restrictedOpenHelp" class="btn">Help</button>
+      </div>
+    </div>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

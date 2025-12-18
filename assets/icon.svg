@@ -1,0 +1,87 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="512"
+  height="512"
+  viewBox="0 0 512 512"
+  fill="none"
+>
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="448" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5FD2FF" />
+      <stop offset="0.55" stop-color="#1F71FF" />
+      <stop offset="1" stop-color="#0B2A9E" />
+    </linearGradient>
+    <radialGradient
+      id="bgGlow"
+      cx="0"
+      cy="0"
+      r="1"
+      gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(168 124) rotate(45) scale(360 360)"
+    >
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bgShade" x1="256" y1="256" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+    <filter id="glyphShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <rect x="40" y="40" width="432" height="432" rx="120" fill="url(#bg)" filter="url(#shadow)" />
+  <rect x="40" y="40" width="432" height="432" rx="120" fill="url(#bgGlow)" />
+  <rect x="40" y="40" width="432" height="432" rx="120" fill="url(#bgShade)" />
+  <rect
+    x="54"
+    y="54"
+    width="404"
+    height="404"
+    rx="108"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity="0.18"
+    stroke-width="8"
+  />
+
+  <!-- Tabler Icons "refresh" outline glyph (MIT), styled to match the app icon. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#glyphShadow)">
+      <!-- shadow/back bevel -->
+      <g
+        transform="translate(102 108) scale(13.3333333)"
+        stroke="#061A4D"
+        stroke-opacity="0.42"
+        stroke-width="3.2"
+      >
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+        <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+      </g>
+
+      <!-- main glyph -->
+      <g transform="translate(96 96) scale(13.3333333)" stroke="#EAF4FF" stroke-width="3.2">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+        <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+      </g>
+    </g>
+
+    <!-- top highlight -->
+    <g
+      transform="translate(92 92) scale(13.3333333)"
+      stroke="#FFFFFF"
+      stroke-opacity="0.55"
+      stroke-width="2.3"
+    >
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+      <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+    </g>
+  </g>
+</svg>

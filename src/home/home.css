@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0b0f17;
+  --fg: #e9eef9;
+  --muted: #9aa8c7;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.10);
+  --accent: #5aa7ff;
+  --danger: #ff5a7a;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+  --focus: 0 0 0 3px rgba(90, 167, 255, 0.35);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f9fe;
+    --fg: #121826;
+    --muted: #4b5a78;
+    --card: rgba(18, 24, 38, 0.04);
+    --border: rgba(18, 24, 38, 0.10);
+    --shadow: 0 12px 40px rgba(18, 24, 38, 0.14);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f9fe;
+  --fg: #121826;
+  --muted: #4b5a78;
+  --card: rgba(18, 24, 38, 0.04);
+  --border: rgba(18, 24, 38, 0.10);
+  --shadow: 0 12px 40px rgba(18, 24, 38, 0.14);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1000px 540px at 10% 0%, rgba(90, 167, 255, 0.18), transparent 50%),
+    radial-gradient(900px 520px at 90% 0%, rgba(42, 210, 125, 0.10), transparent 55%),
+    var(--bg);
+  color: var(--fg);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.10);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.topbar__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.topbar__name {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.topbar__subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  scroll-margin-top: 86px;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.subhead {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 8px 0 0;
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.hero__actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn--secondary {
+  border-color: rgba(90, 167, 255, 0.45);
+  background: rgba(90, 167, 255, 0.10);
+}
+
+.btn:focus-visible,
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.steps {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.bullets {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.bullets li {
+  margin: 4px 0;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.accordion {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-top: 12px;
+}
+
+.accordion summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  font-size: 0.95em;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.footer {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 6px 4px 22px;
+}
+
+.link {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  padding: 8px 6px;
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: none;
+}
+
